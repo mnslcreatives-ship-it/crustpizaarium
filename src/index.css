@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-charcoal: #0a0a0a;
+  --color-pink: #eb00ff;
+  --color-parchment: #f0f0f0;
+  --color-cream: #ffffff;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll: scroll 20s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-charcoal text-parchment font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.mosaic-item {
+  @apply relative overflow-hidden rounded-lg;
+}
+
+.mosaic-item:hover .mosaic-overlay {
+  @apply opacity-100;
+}
+
+.logo-text {
+  @apply font-sans font-black tracking-tighter uppercase;
+  -webkit-text-stroke: 1.5px var(--color-pink);
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(235, 0, 255, 0.2));
+}
+
+.logo-text-solid {
+  @apply font-sans font-black tracking-tighter uppercase text-pink;
+  text-shadow: 0 0 15px rgba(235, 0, 255, 0.3);
+}
